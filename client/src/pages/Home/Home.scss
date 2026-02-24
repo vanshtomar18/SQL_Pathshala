@@ -1,0 +1,272 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.home {
+    flex: 1;
+
+    &__hero {
+        position: relative;
+        overflow: hidden;
+        padding: $spacing-3xl 0;
+        min-height: 70vh;
+        @include flex-center;
+
+        @include tablet {
+            min-height: 80vh;
+            padding: $spacing-3xl 0;
+        }
+
+        &-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        &-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba($color-border, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba($color-border, 0.3) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        &-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: pulseGlow 6s ease-in-out infinite;
+
+            &--1 {
+                width: 400px;
+                height: 400px;
+                background: $color-accent-primary;
+                top: -10%;
+                right: -5%;
+            }
+
+            &--2 {
+                width: 300px;
+                height: 300px;
+                background: #7c3aed;
+                bottom: -10%;
+                left: -5%;
+                animation-delay: 3s;
+            }
+        }
+
+        &-content {
+            position: relative;
+            text-align: center;
+            @include flex-column;
+            align-items: center;
+        }
+    }
+
+    &__badge {
+        display: inline-flex;
+        align-items: center;
+        gap: $spacing-sm;
+        padding: $spacing-xs $spacing-md;
+        background: rgba($color-accent-primary, 0.1);
+        border: 1px solid rgba($color-accent-primary, 0.25);
+        border-radius: $radius-full;
+        font-size: $font-size-xs;
+        color: $color-accent-secondary;
+        font-weight: $font-weight-medium;
+        margin-bottom: $spacing-xl;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+
+        &-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: $color-accent-success;
+            animation: blink 2s infinite;
+        }
+    }
+
+    &__title {
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-bold;
+        line-height: 1.2;
+        margin-bottom: $spacing-lg;
+        max-width: 700px;
+
+        @include tablet {
+            font-size: $font-size-4xl;
+        }
+
+        @include desktop {
+            font-size: 3.25rem;
+        }
+
+        &-accent {
+            background: linear-gradient(135deg, $color-accent-primary, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    }
+
+    &__subtitle {
+        font-size: $font-size-base;
+        color: $color-text-secondary;
+        max-width: 520px;
+        margin-bottom: $spacing-2xl;
+        line-height: 1.7;
+
+        @include tablet {
+            font-size: $font-size-lg;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        gap: $spacing-md;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: $spacing-3xl;
+    }
+
+    &__btn {
+        @include btn-base;
+        padding: $spacing-md $spacing-2xl;
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        border-radius: $radius-lg;
+
+        &--primary {
+            background: linear-gradient(135deg, $color-accent-primary, #7c3aed);
+            color: white;
+            box-shadow: $shadow-glow;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 0 30px rgba($color-accent-primary, 0.5);
+            }
+        }
+
+        &-arrow {
+            transition: transform $transition-base;
+        }
+
+        &:hover &-arrow {
+            transform: translateX(4px);
+        }
+    }
+
+    &__stats {
+        display: flex;
+        gap: $spacing-2xl;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    &__stat {
+        @include flex-column;
+        align-items: center;
+        gap: $spacing-xs;
+
+        &-value {
+            font-size: $font-size-2xl;
+            font-weight: $font-weight-bold;
+            color: $color-accent-secondary;
+
+            @include tablet {
+                font-size: $font-size-3xl;
+            }
+        }
+
+        &-label {
+            font-size: $font-size-sm;
+            color: $color-text-muted;
+        }
+    }
+
+    &__features {
+        padding: $spacing-3xl 0;
+
+        &-title {
+            text-align: center;
+            margin-bottom: $spacing-2xl;
+            font-size: $font-size-2xl;
+
+            @include tablet {
+                font-size: $font-size-3xl;
+            }
+        }
+
+        &-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: $spacing-lg;
+
+            @include tablet {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include desktop {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    }
+
+    &__feature {
+        @include card;
+        padding: $spacing-xl;
+        text-align: center;
+
+        &:hover {
+            border-color: $color-border-hover;
+            transform: translateY(-4px);
+            box-shadow: $shadow-lg;
+        }
+
+        &-icon {
+            font-size: 2.5rem;
+            margin-bottom: $spacing-md;
+        }
+
+        &-title {
+            font-size: $font-size-lg;
+            font-weight: $font-weight-semibold;
+            margin-bottom: $spacing-sm;
+        }
+
+        &-desc {
+            font-size: $font-size-sm;
+            color: $color-text-secondary;
+            line-height: 1.6;
+        }
+    }
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}

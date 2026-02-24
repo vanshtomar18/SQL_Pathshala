@@ -1,0 +1,126 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hint-panel {
+    @include card;
+    overflow: hidden;
+
+    &__header {
+        @include flex-between;
+        padding: $spacing-sm $spacing-lg;
+        background: $color-bg-elevated;
+        border-bottom: 1px solid $color-border;
+
+        &-left {
+            display: flex;
+            align-items: center;
+            gap: $spacing-sm;
+        }
+
+        &-icon {
+            font-size: $font-size-base;
+        }
+
+        &-title {
+            font-size: $font-size-sm;
+            font-weight: $font-weight-semibold;
+        }
+    }
+
+    &__count {
+        font-size: $font-size-xs;
+        color: $color-text-muted;
+        font-family: $font-mono;
+        padding: 2px $spacing-sm;
+        background: $color-bg-primary;
+        border-radius: $radius-sm;
+    }
+
+    &__body {
+        padding: $spacing-lg;
+        @include flex-column;
+        gap: $spacing-md;
+    }
+
+    &__intro {
+        p {
+            font-size: $font-size-sm;
+            color: $color-text-secondary;
+            line-height: 1.7;
+        }
+    }
+
+    &__content {
+        padding: $spacing-md;
+        background: rgba($color-accent-primary, 0.06);
+        border: 1px solid rgba($color-accent-primary, 0.15);
+        border-radius: $radius-md;
+        animation: fadeIn 0.3s ease;
+    }
+
+    &__text {
+        font-size: $font-size-sm;
+        color: $color-text-primary;
+        line-height: 1.7;
+        white-space: pre-wrap;
+    }
+
+    &__error {
+        padding: $spacing-md;
+        background: rgba($color-accent-danger, 0.06);
+        border: 1px solid rgba($color-accent-danger, 0.15);
+        border-radius: $radius-md;
+
+        p {
+            font-size: $font-size-sm;
+            color: $color-accent-danger;
+        }
+    }
+
+    &__btn {
+        @include btn-base;
+        width: 100%;
+        padding: $spacing-md;
+        background: linear-gradient(135deg, $color-accent-primary, #7c3aed);
+        color: white;
+        font-weight: $font-weight-semibold;
+        border-radius: $radius-md;
+        gap: $spacing-sm;
+
+        &:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: $shadow-glow;
+        }
+
+        &:disabled {
+            opacity: 0.7;
+        }
+
+        &-spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(white, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

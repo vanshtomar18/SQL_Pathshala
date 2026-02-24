@@ -1,0 +1,166 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.attempt {
+    flex: 1;
+    @include flex-column;
+
+    &__loading,
+    &__error {
+        @include flex-column;
+        @include flex-center;
+        min-height: 50vh;
+        gap: $spacing-lg;
+        color: $color-text-secondary;
+    }
+
+    &__spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid $color-border;
+        border-top-color: $color-accent-primary;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
+    &__back-btn {
+        @include btn-base;
+        background: $color-bg-card;
+        color: $color-text-secondary;
+        border: 1px solid $color-border;
+        padding: $spacing-sm $spacing-lg;
+
+        &:hover {
+            border-color: $color-border-hover;
+            color: $color-text-primary;
+        }
+    }
+
+    &__top-bar {
+        @include flex-between;
+        padding-top: $spacing-md;
+        padding-bottom: $spacing-md;
+        gap: $spacing-md;
+    }
+
+    &__back-link {
+        @include btn-base;
+        background: transparent;
+        color: $color-text-muted;
+        padding: $spacing-xs $spacing-sm;
+        font-size: $font-size-sm;
+
+        &:hover {
+            color: $color-text-primary;
+        }
+    }
+
+    &__top-title {
+        font-size: $font-size-base;
+        font-weight: $font-weight-medium;
+        color: $color-text-secondary;
+        @include text-truncate;
+        flex: 1;
+        text-align: right;
+
+        @include tablet {
+            font-size: $font-size-lg;
+        }
+    }
+
+    &__mobile-tabs {
+        display: flex;
+        gap: $spacing-xs;
+        padding-bottom: $spacing-md;
+        overflow-x: auto;
+        @include custom-scrollbar;
+
+        @include desktop {
+            display: none;
+        }
+    }
+
+    &__mobile-tab {
+        @include btn-base;
+        background: $color-bg-card;
+        color: $color-text-muted;
+        border: 1px solid $color-border;
+        padding: $spacing-xs $spacing-md;
+        font-size: $font-size-xs;
+        white-space: nowrap;
+        flex-shrink: 0;
+
+        &:hover {
+            color: $color-text-primary;
+            border-color: $color-border-hover;
+        }
+
+        &--active {
+            background: rgba($color-accent-primary, 0.15);
+            color: $color-accent-secondary;
+            border-color: $color-accent-primary;
+        }
+    }
+
+    &__workspace {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-lg;
+        padding-bottom: $spacing-2xl;
+
+        @include desktop {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            align-items: start;
+        }
+    }
+
+    &__left {
+        @include flex-column;
+        gap: $spacing-lg;
+
+        display: none;
+
+        &--visible {
+            display: flex;
+        }
+
+        @include desktop {
+            display: flex !important;
+        }
+    }
+
+    &__right {
+        @include flex-column;
+        gap: $spacing-lg;
+
+        display: none;
+
+        &--visible {
+            display: flex;
+        }
+
+        @include desktop {
+            display: flex !important;
+        }
+    }
+
+    &__panel-mobile {
+        display: none;
+
+        &--visible {
+            display: block;
+        }
+
+        @include desktop {
+            display: block !important;
+        }
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,103 @@
+@use 'variables' as *;
+
+@mixin mobile {
+    @media (min-width: $breakpoint-mobile) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (min-width: $breakpoint-tablet) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: $breakpoint-desktop) {
+        @content;
+    }
+}
+
+@mixin wide {
+    @media (min-width: $breakpoint-wide) {
+        @content;
+    }
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+@mixin glass {
+    background: rgba(26, 34, 52, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid $color-border;
+}
+
+@mixin card {
+    background: $color-bg-card;
+    border-radius: $radius-lg;
+    border: 1px solid $color-border;
+    transition: all $transition-base;
+}
+
+@mixin btn-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-lg;
+    border-radius: $radius-md;
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+    border: none;
+    transition: all $transition-base;
+    text-decoration: none;
+    line-height: 1.5;
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+@mixin text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@mixin custom-scrollbar {
+    &::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $color-bg-primary;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $color-border-hover;
+        border-radius: $radius-full;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: $color-text-muted;
+    }
+}

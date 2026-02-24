@@ -1,0 +1,146 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.sample-data {
+    @include card;
+    @include flex-column;
+    overflow: hidden;
+
+    &__empty {
+        padding: $spacing-xl;
+        text-align: center;
+        color: $color-text-muted;
+    }
+
+    &__header {
+        padding: $spacing-md $spacing-lg;
+        border-bottom: 1px solid $color-border;
+        @include flex-column;
+        gap: $spacing-sm;
+
+        @include tablet {
+            @include flex-between;
+            flex-direction: row;
+        }
+    }
+
+    &__title {
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+    }
+
+    &__tabs {
+        display: flex;
+        gap: $spacing-xs;
+        flex-wrap: wrap;
+    }
+
+    &__tab {
+        @include btn-base;
+        background: transparent;
+        color: $color-text-muted;
+        padding: $spacing-xs $spacing-md;
+        font-family: $font-mono;
+        font-size: $font-size-xs;
+        border: 1px solid $color-border;
+        border-radius: $radius-sm;
+
+        &:hover {
+            color: $color-text-primary;
+            border-color: $color-border-hover;
+        }
+
+        &--active {
+            background: rgba($color-accent-primary, 0.15);
+            color: $color-accent-secondary;
+            border-color: $color-accent-primary;
+        }
+    }
+
+    &__schema {
+        padding: $spacing-md $spacing-lg;
+        background: rgba($color-bg-primary, 0.5);
+        border-bottom: 1px solid $color-border;
+
+        &-title {
+            font-size: $font-size-xs;
+            color: $color-text-muted;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: $spacing-sm;
+        }
+
+        &-list {
+            display: flex;
+            gap: $spacing-sm;
+            flex-wrap: wrap;
+        }
+
+        &-col {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: $font-size-xs;
+        }
+
+        &-name {
+            font-family: $font-mono;
+            color: $color-text-accent;
+        }
+
+        &-type {
+            color: $color-text-muted;
+            font-family: $font-mono;
+            font-size: 0.65rem;
+            padding: 1px 4px;
+            background: $color-bg-primary;
+            border-radius: $radius-sm;
+        }
+    }
+
+    &__table-wrapper {
+        overflow-x: auto;
+        @include custom-scrollbar;
+    }
+
+    &__table {
+        width: 100%;
+        font-size: $font-size-sm;
+
+        th {
+            text-align: left;
+            padding: $spacing-sm $spacing-md;
+            background: $color-bg-elevated;
+            color: $color-text-secondary;
+            font-weight: $font-weight-medium;
+            font-family: $font-mono;
+            font-size: $font-size-xs;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            border-bottom: 1px solid $color-border;
+        }
+
+        td {
+            padding: $spacing-sm $spacing-md;
+            border-bottom: 1px solid rgba($color-border, 0.5);
+            font-family: $font-mono;
+            font-size: $font-size-xs;
+            white-space: nowrap;
+            color: $color-text-primary;
+        }
+
+        tbody tr {
+            transition: background $transition-fast;
+
+            &:hover {
+                background: rgba($color-accent-primary, 0.04);
+            }
+        }
+    }
+
+    &__null {
+        color: $color-text-muted;
+        font-style: italic;
+    }
+}
